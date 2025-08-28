@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - entre ou cadastre-se</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex flex-col lg:flex-row items-center justify-center min-h-screen p-4 lg:p-0">
+        
+        <div class="lg:w-1/2 lg:pr-16 text-center lg:text-left mb-12 lg:mb-0">
+            <h1 class="text-6xl font-bold text-blue-600 mb-4">Fakebook</h1>
+            <p class="text-2xl text-gray-800">O Fakebook ajuda você a se conectar e compartilhar com as pessoas que fazem parte da sua vida. Menos agora.</p>
+        </div>
+
+        <div class="w-full max-w-md">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <input type="text" id="email" name="email" placeholder="Email ou telefone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <input type="password" sid="password" name="password" placeholder="Senha" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" id="loginBtn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300 text-xl">Entrar</button>
+                    <a href="#" class="block text-center text-blue-600 hover:underline mt-4">Esqueceu a senha?</a>
+                    <hr class="my-6">
+                    <div class="text-center">
+                         <button type="button" class="bg-green-500 text-white font-bold py-3 px-5 rounded-lg hover:bg-green-600 transition duration-300 text-lg">Criar nova conta</button>
+                    </div>
+                </form>
+            </div>
+            <p class="text-center text-sm text-gray-600 mt-6">
+                <a href="#" class="font-bold hover:underline">Criar uma Página</a> para uma celebridade, uma marca ou uma empresa.
+            </p>
+        </div>
+
+    </div>
+
+    <div id="messageModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl text-center">
+            <p id="messageText" class="text-lg font-medium"></p>
+            <button id="closeModal" class="mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-300">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const messageModal = document.getElementById('messageModal');
+        const messageText = document.getElementById('messageText');
+        const closeModal = document.getElementById('closeModal');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            if (email) {
+                messageText.textContent = `Login bem-sucedido para ${email}! (Simulação)`;
+                messageModal.classList.remove('hidden');
+            }
+        });
+
+        closeModal.addEventListener('click', () => {
+            messageModal.classList.add('hidden');
+        });
+
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) {
+                messageModal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
